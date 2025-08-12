@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Login from '@/view/Login.vue'
 import Home from '@/view/Home.vue'
-import CodeEditor from '@/view/CodeEditor.vue'
+// import CodeEditor from '@/view/CodeEditor.vue'
+import python from '@/view/python.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,9 +22,9 @@ const router = createRouter({
       component: Login
     },
     {
-      path: '/CodeEditor', // Python编程页面路由
-      name: 'Python',
-      component: CodeEditor,
+      path: '/python', // Python编程页面路由
+      name: 'python',
+      component: python,
       meta: {
         title: 'Python编程学习' // 页面标题
       }

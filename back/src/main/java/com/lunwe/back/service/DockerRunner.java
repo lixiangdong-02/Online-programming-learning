@@ -21,13 +21,16 @@ public class DockerRunner {
             // 2. 构建Docker命令
             String[] cmd = {
                     "docker", "run", "--rm",
-                    "--memory=100m",         // 内存限制
-                    "--cpus=0.5",            // CPU限制
-                    "--network=none",        // 禁用网络
-                    "--read-only",           // 只读文件系统
-                    "-v", tempDir.toString() + ":/app:ro", // 只读挂载
-                    DOCKER_IMAGE
+                    "--memory=100m",
+                    "--cpus=0.5",
+                    "--network=none",
+//                    "--read-only",
+                    "-v", tempDir.toAbsolutePath().toString().replace("\\", "/") + ":/app:ro",
+                    DOCKER_IMAGE,  // 使用常量
+                    "python", "/app/main.py"
             };
+            System.out.println("临时目录路径: " + tempDir.toAbsolutePath());
+            System.out.println("代码文件内容: " + Files.readString(codeFile));
 
             // 3. 执行命令并设置超时
             Process process = Runtime.getRuntime().exec(cmd);
@@ -53,6 +56,7 @@ public class DockerRunner {
         } catch (Exception e) {
             return new ExecutionResult("", "Execution failed: " + e.getMessage(), -1);
         }
+
     }
 
     private String readStream(InputStream inputStream) throws IOException {

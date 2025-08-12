@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @MapperScan("com.lunwe.back.mapper")
 public class BackApplication {
 
+
     public static void main(String[] args) {
         SpringApplication.run(BackApplication.class, args);
     }

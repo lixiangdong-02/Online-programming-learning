@@ -1,6 +1,14 @@
 FROM python:3.9-slim
 
-# 只需要这些基础配置
+# 1. 安装必要工具
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc && \
+    rm -rf /var/lib/apt/lists/*
+
+# 2. 配置工作目录和用户
 WORKDIR /app
 RUN useradd -m runner && chown -R runner:runner /app
+
+# 3. 设置容器默认命令（关键！）
 USER runner
+CMD ["tail", "-f", "/dev/null"]  # 保持容器运行的空白命令

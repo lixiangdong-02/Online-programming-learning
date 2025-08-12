@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/execute")
+@RequestMapping("/execute")
 public class CodeExecutionController {
 
     @Autowired
@@ -19,9 +19,3 @@ public class CodeExecutionController {
     }
 }
 
-class CodeRequest {
-    private String code;
-
-    public String getCode() { return code; }
-    public void setCode(String code) { this.code = code; }
-}
