@@ -1,0 +1,6 @@
+FROM python:3.9-slim
+
+# 只需要这些基础配置
+WORKDIR /app
+RUN useradd -m runner && chown -R runner:runner /app
+USER runner

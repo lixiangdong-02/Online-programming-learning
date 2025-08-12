@@ -1,0 +1,14 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+spring:
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/ai_learning_assistant?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=UTC
+    type: com.mysql.cj.jdbc.MysqlDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+jwt:
+  secret: "y9Qk8Zx4uD1nP7aL5rT2oV3bW6eF0mC9jX7gY1pS4kL8dQ2fN5vA3hE6rU0tO4mP"  # 替换为实际密钥（至少32字符）
+  expiration: 86400000  # Token有效期（毫秒，默认24小时）
