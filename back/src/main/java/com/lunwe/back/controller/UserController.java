@@ -70,7 +70,7 @@ public class UserController {
         // 4. 创建新用户
         User newUser = new User();
         newUser.setUsername(username);
-        newUser.setPassword(password); // 实际场景中应先加密密码！
+        newUser.setPassword(password);
         newUser.setEmail(email);
         try {
             userService.register(newUser);

@@ -18,15 +18,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User user = this.lambdaQuery()
                 .eq(User::getUsername, username)
                 .one();
-        System.out.println("查到的用户: " + user);
+//        System.out.println("查到的用户: " + user);
         return user;
     }
-
-    @Override
-    public User login(String username, String password) {
-        return null;
-    }
-
+//    @Override
+//    public User login(String username, String password) {
+//        return null;
+//    }
     @Override
     @Transactional
     public User register(User user){
@@ -38,12 +36,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         baseMapper.insert(user);// MyBatis-Plus 的插入方法
         return user;
     }
-
     @Override
     public User getByEmail(String email) {
         return this.lambdaQuery()
                 .eq(User::getEmail, email)  // 查询 email 字段
                 .one();  // 返回单个 User 对象（如果没有则返回 null）
     }
-
 }

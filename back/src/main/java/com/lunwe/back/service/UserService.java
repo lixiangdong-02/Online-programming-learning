@@ -15,7 +15,7 @@ public interface UserService extends IService<User> {
      * @param password 密码（明文）
      * @return 用户信息，如果校验失败返回null
      */
-    User login(String username, String password);
+//    User login(String username, String password);
 
     /**
      * 用户注册

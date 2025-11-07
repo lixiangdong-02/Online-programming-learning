@@ -1,0 +1,112 @@
+#version: '3.8'
+
+services:
+  java-executor:
+    image: eclipse-temurin
+    container_name: java-executor
+    volumes:
+      - type: bind
+        source: F:\Develop\project\back
+        target: /app
+        read_only: true
+    working_dir: /app
+    user: "1000:1000"
+    tty: true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 100M
+    healthcheck:
+      test: ["CMD", "java", "-version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  gcc-builder:
+    image: sha256:dfb32f0fd3611152126de9322be2998c45ea148052d1afa8b702fb19fb921e52
+    container_name: gcc-builder
+    pull_policy: never
+    volumes:
+      - type: bind
+        source: F:\Develop\project\back  # 替换为您的C++代码目录
+        target: /app
+    working_dir: /app
+#    user: "1000:1000"
+    tty: true
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 200M
+    healthcheck:
+      test: ["CMD", "gcc", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  go-executor:
+    image: golang:latest  # 使用本地已下载的 golang 镜像
+    container_name: go-executor
+    volumes:
+      - type: bind
+        source: F:\Develop\project\back  # 与其他服务共享同一代码目录
+        target: /app
+        read_only: false  # 只读挂载，增强安全性
+    working_dir: /app  # 工作目录设置为挂载的代码目录
+#    user: "1000:1000"  # 使用非 root 用户运行，增强安全性
+    tty: true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'    # 根据需求调整 CPU 限制
+          memory: 150M   # 根据 Go 程序需求调整内存限制
+    healthcheck:
+      test: ["CMD", "go", "version"]  # 检查 Go 环境是否正常
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  python-executor:
+    image: python:3.14-rc-slim
+    container_name: python-executor
+    volumes:
+      - type: bind
+        source: F:\Develop\project\back  # Same source directory as other services
+        target: /app
+        read_only: true  # Recommended for security unless write access is needed
+    working_dir: /app
+    user: "1000:1000"  # Running as non-root user for security
+    tty: true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'    # Adjust based on your needs
+          memory: 100M    # Adjust based on your Python application requirements
+    healthcheck:
+      test: [ "CMD", "python", "--version" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234656
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+volumes:
+  mysql_data:

@@ -1,0 +1,26 @@
+#  MySQL 镜像
+FROM mysql:8.0
+
+# 设置工作目录（MySQL 默认数据目录是 /var/lib/mysql）
+WORKDIR /var/lib/mysql
+
+# 复制自定义配置文件（如果有）
+COPY my.cnf /etc/mysql/conf.d/
+
+# 设置环境变量（MySQL 镜像支持的环境变量）
+ENV MYSQL_ROOT_PASSWORD=123456
+#ENV MYSQL_DATABASE=your_database
+#ENV MYSQL_USER=your_user
+#ENV MYSQL_PASSWORD=your_password
+
+# 初始化脚本（可选，用于导入 SQL 或执行初始化命令）
+COPY init.sql /docker-entrypoint-initdb.d/
+
+# 修改权限（确保 MySQL 可以读写数据）
+RUN chown -R mysql:mysql /var/lib/mysql
+
+# 暴露 MySQL 默认端口
+EXPOSE 3306
+
+# 使用官方 MySQL 启动脚本（无需修改）
+CMD ["mysqld"]

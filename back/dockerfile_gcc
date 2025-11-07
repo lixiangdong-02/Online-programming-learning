@@ -1,0 +1,10 @@
+FROM dfb32f0fd361
+
+WORKDIR /app
+
+COPY src/ /app/src/
+
+RUN useradd -m runner && chown -R runner:runner /app
+USER runner
+
+CMD ["tail", "-f", "/dev/null"]

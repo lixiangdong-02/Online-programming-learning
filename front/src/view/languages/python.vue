@@ -402,7 +402,7 @@ body {
 
 /* 顶部导航栏 */
 .app-header {
-  background-color: #2c3e50;
+  background-color: #3b82f6;
   color: white;
   padding: 0.8rem 1.5rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);

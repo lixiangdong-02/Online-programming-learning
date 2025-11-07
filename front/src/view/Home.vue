@@ -28,7 +28,8 @@ const languages = [
   { name: 'Java', icon: '☕', color: '#ef4444' },
   { name: 'C++', icon: '➕', color: '#8b5cf6' },
   { name: 'C', icon: '🔧', color: '#af0ae3' },
-  { name: 'Go', icon: '🚀', color: '#06b6d4' }
+  { name: 'Go', icon: '🚀', color: '#06b6d4' },
+  { name: 'Mysql',icon: '🐬',color: '#26f109' }
 ];
 
 // 特点数据
@@ -59,11 +60,28 @@ const selectedLanguage = ref(null);
 const selectLanguage = (language) => {
   selectedLanguage.value = language;
   console.log(`Selected ${language.name}`);
-  // 如果选择的是Python，跳转到Python编程页面
-  if (language.name === 'Python') {
-    router.push('/python'); // 跳转到配置好的路由
-  }else {
-    router.push('/login')
+  // 跳转路由
+  switch (language.name) {
+    case "Python":
+      router.push("/python");
+      break;
+    case "Java":
+      router.push("/Java");
+      break;
+    case "Mysql":
+      router.push("/Mysql")
+      break;
+    case "C":
+      router.push("/C")
+      break;
+    case "Go":
+      router.push("/Go")
+      break;
+    case "C++":
+      router.push("/cplus")
+      break;
+    default:
+    // default case code here (optional)
   }
 };
 
